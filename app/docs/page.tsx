@@ -9,13 +9,15 @@ export default function DocsPage() {
     <>
       <link
         rel="stylesheet"
-        href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css"
+        href="https://unpkg.com/swagger-ui-dist@5.36.0/swagger-ui.css"
+        integrity="sha384-z/AtSaOHGn5MJ5auAHXUypohywlIWLBZo1jeGmhdpVIbCnFhxAH92cwdV41oyINc"
+        crossOrigin="anonymous"
       />
       <div className="min-h-screen bg-white">
         <div className="border-b border-gray-200 px-6 py-4 flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/api/v1/photos/file/logo_lavabos-fib.png"
+            src="/api/v1/photos/file/public/lavabos-fib-logo.png?w=320"
             alt="lavabos-fib logo"
             width={28}
             height={28}
@@ -28,7 +30,9 @@ export default function DocsPage() {
         <div id="swagger-ui" />
       </div>
       <Script
-        src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js"
+        src="https://unpkg.com/swagger-ui-dist@5.36.0/swagger-ui-bundle.js"
+        integrity="sha384-fUpRgC19yPykTqzdrUbdAg8NTiu16NEKf9U12J+IJWCg8/1mEI8f2+PEIz60Wyd+"
+        crossOrigin="anonymous"
         strategy="afterInteractive"
         onLoad={() => {
           // @ts-expect-error SwaggerUIBundle is loaded from CDN

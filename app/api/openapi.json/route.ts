@@ -188,8 +188,22 @@ export async function GET() {
               name: "path",
               in: "path",
               required: true,
-              schema: { type: "string", example: "2025/B5/photo1.jpg" },
+              schema: { type: "string", example: "anys/2025/B5/photo1.png" },
               description: "Ruta relativa al directori d'imatges",
+            },
+            {
+              name: "w",
+              in: "query",
+              required: false,
+              schema: { type: "integer", enum: [320, 640, 1280, 1920] },
+              description: "Amplada en píxels. Retorna una versió WebP redimensionada (recomanat: els originals poden pesar més de 15 MB).",
+            },
+            {
+              name: "v",
+              in: "query",
+              required: false,
+              schema: { type: "string" },
+              description: "Versió del fitxer (la donen les URLs de la galeria). Amb v la resposta es pot desar a la memòria cau un any.",
             },
           ],
           responses: {
@@ -203,6 +217,8 @@ export async function GET() {
                 "image/svg+xml": {},
               },
             },
+            "304": { description: "No ha canviat (ETag)" },
+            "400": { description: "Amplada no permesa" },
             "403": { description: "Accés denegat (traversal de ruta o extensió no permesa)" },
             "404": { description: "Fitxer no trobat" },
           },
@@ -211,6 +227,25 @@ export async function GET() {
     },
     components: {
       schemas: {
+        Photo: {
+          type: "object",
+          properties: {
+            name: { type: "string", example: "B5-2026-1.jpg" },
+            width: { type: "integer", example: 3024 },
+            height: { type: "integer", example: 4032 },
+            original: { type: "string", format: "uri" },
+            sizes: {
+              type: "object",
+              description: "URL de la versió WebP per amplada",
+              properties: {
+                "320": { type: "string", format: "uri" },
+                "640": { type: "string", format: "uri" },
+                "1280": { type: "string", format: "uri" },
+                "1920": { type: "string", format: "uri" },
+              },
+            },
+          },
+        },
         BuildingImages: {
           type: "object",
           properties: {
@@ -220,9 +255,11 @@ export async function GET() {
               items: {
                 type: "string",
                 format: "uri",
-                example: `${base}/api/v1/photos/file/2025/B5/photo1.jpg`,
+                example: `${base}/api/v1/photos/file/anys/2025/B5/photo1.png`,
               },
+              description: "URLs dels originals (es manté per compatibilitat)",
             },
+            photos: { type: "array", items: { $ref: "#/components/schemas/Photo" } },
           },
         },
         YearImages: {
@@ -243,8 +280,9 @@ export async function GET() {
             url: {
               type: "string",
               format: "uri",
-              example: `${base}/api/v1/photos/file/about/yeray-zalaya.jpeg`,
+              example: `${base}/api/v1/photos/file/public/yeray-zalaya.jpeg`,
             },
+            photo: { $ref: "#/components/schemas/Photo" },
           },
         },
         LogoMeta: {
@@ -254,8 +292,9 @@ export async function GET() {
             url: {
               type: "string",
               format: "uri",
-              example: `${base}/api/v1/photos/file/logo_lavabos-fib.png`,
+              example: `${base}/api/v1/photos/file/public/lavabos-fib-logo.png`,
             },
+            photo: { $ref: "#/components/schemas/Photo" },
           },
         },
       },

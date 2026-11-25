@@ -1,0 +1,41 @@
+name: CI API Lavabos FIB
+
+# Comprova cada PR i cada push a main: dependències sense vulnerabilitats conegudes, lint i build.
+# El desplegament es fa al servidor amb `bash scripts/deploy.sh` (vegeu README.md).
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  test-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Security audit
+        run: bun audit
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Build check
+        run: bun run build
+        env:
+          PHOTOS_DIR: "/tmp/photos"
+          API_BASE_URL: "http://localhost:3001"
+          NEXT_PUBLIC_API_BASE_URL: "http://localhost:3001"

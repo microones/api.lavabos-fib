@@ -34,3 +34,11 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Miniatures i desplegament
+
+- `GET /api/v1/photos/file/<ruta>?w=640` retorna una versió WebP (320, 640, 1280 o 1920 px). Es generen amb `sharp` el primer cop i es desen a `$PHOTOS_DIR/.cache/`.
+- La galeria (`/api/v1/photos/gallery`) dona per a cada foto `photos[]` amb mides reals i les URLs de cada amplada (`sizes`).
+- `bun run miniatures` genera per avançat les que falten (cal executar-ho després d'afegir fotos).
+- Desplegament al servidor: `cd /var/www/lavabos-fib-api && bash scripts/deploy.sh`.
+
